@@ -1,0 +1,342 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  /* Typography variables */
+  --text-h1: 44px;
+  --text-h2: 32px;
+  --text-h3: 24px;
+  --text-h4: 20px;
+  --text-base: 16px;
+  --text-label: 14px;
+  --font-family-roboto: 'Roboto', sans-serif;
+  --font-weight-bold: 700;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+
+  /* Soft UI: shadow pigments — cool slate for depth, still diffuse (no hard black) */
+  --shadow-pigment: 30 41 59;
+  --shadow-soft: rgb(var(--shadow-pigment) / 0.1);
+  --shadow-softer: rgb(var(--shadow-pigment) / 0.065);
+  --shadow-faint: rgb(var(--shadow-pigment) / 0.045);
+  --shadow-tint: rgb(220 230 245 / 0.35);
+  /* Icon strokes / decorative glyphs */
+  --icon-muted: rgb(82 88 98);
+  --icon-subtle: rgb(110 116 128);
+
+  /* The default background color for the application. */
+  --background: rgb(236 239 244);
+  /* The default color for elements or text that appears on top of the background. */
+  --foreground: rgb(24 24 27);
+  /* The background color for cards, modals, and other containers. */
+  --card: rgb(255 255 255);
+  /* The default color for text or elements that appear on top of cards, modals and other background containers. */
+  --card-foreground: rgb(24 24 27);
+  /* The background color for dropdowns and tooltips. */
+  --popover: rgb(255 255 255);
+  /* The default color for text or elements that appear on top of dropdowns and tooltips. */
+  --popover-foreground: rgb(24 24 27);
+  /* The primary color used for buttons, links, and other interactive elements. */
+  --primary: rgb(36 122 199);
+  /* The default color for text or elements that appear on top of primary colored elements. */
+  --primary-foreground: rgb(248 251 255);
+  /* The secondary color used for secondary(but NOT-DESTRUCTIVE) buttons and interactive elements. */
+  --secondary: rgb(226 230 237);
+  /* The default color for text or elements that appear on top of secondary colored elements. */
+  --secondary-foreground: rgb(48 48 52);
+  /* The muted color used for less prominent elements, such as disabled buttons or disabled text. */
+  --muted: rgb(142 148 158);
+  /* The default color for text or elements that appear on top of muted colored elements. */
+  --muted-foreground: rgb(82 86 94);
+  /* The accent color used for highlights, links, and other interactive elements. */
+  --accent: rgb(36 122 199);
+  /* The default color for text or elements that appear on top of accent colored elements. */
+  --accent-foreground: rgb(248 251 255);
+  /* The color used for background in destructive actions, such as delete buttons or error messages. */
+  --destructive: rgb(168 48 90);
+  /* The default color for text or elements that appear on top of destructive colored elements. */
+  --destructive-foreground: rgb(255 250 251);
+  /* The default border color for elements such as inputs, buttons, and other containers. */
+  --border: rgb(24 28 36 / 0.14);
+  /* Softer, more subtle border color for tables and cards. */
+  --border-subtle: rgb(24 28 36 / 0.09);
+  /* The default background color for input fields once the text has been filled. Should be either transparent or match the input-background. */
+  --input: rgb(255 255 255);
+  /* The default background color for input fields, text areas, and other input elements. */
+  --input-background: rgb(255 255 255);
+  /* The color for focus rings, outlines, and other focus indicators. */
+  --ring: rgb(36 122 199 / 0.45);
+  /* Very light lift — controls, inset rows */
+  --elevation-xs: 0 1px 2px var(--shadow-faint), 0 1px 3px var(--shadow-softer);
+  /* Shadow for cards, filters, tables — layered, soft, visible on light gray canvas */
+  --elevation-sm: 0 1px 2px var(--shadow-faint), 0 4px 14px -3px var(--shadow-soft), 0 2px 6px -2px var(--shadow-softer),
+    0 0 0 1px var(--shadow-tint);
+  /* Headers, modals — clearer lift from page */
+  --elevation-md: 0 2px 4px var(--shadow-softer), 0 8px 28px -6px var(--shadow-soft), 0 4px 12px -4px var(--shadow-faint),
+    0 0 0 1px var(--shadow-tint);
+  /* Floating drawers / overlays — soft, readable vs Tailwind shadow-2xl */
+  --elevation-lg: 0 4px 8px var(--shadow-faint), 0 14px 40px -10px var(--shadow-soft), 0 6px 16px -8px var(--shadow-softer),
+    0 0 0 1px var(--shadow-tint);
+  /* Adjudication outcome semantic tokens. Single source of truth for the
+     decision surface (radio cards, badges, status pills). */
+  --outcome-approve: rgb(39 117 87);
+  --outcome-approve-soft: rgb(39 117 87 / 0.08);
+  --outcome-review: rgb(198 130 0);
+  --outcome-review-soft: rgb(246 163 0 / 0.1);
+  --outcome-disqualify: rgb(220 38 38);
+  --outcome-disqualify-soft: rgb(220 38 38 / 0.08);
+  --outcome-hold: rgb(82 86 94);
+  --outcome-hold-soft: rgb(82 86 94 / 0.08);
+  --outcome-decisional: rgb(100 41 7);
+  --outcome-decisional-soft: rgb(252 242 232);
+
+  /* The color for chart elements, such as a bar or line in a chart. */
+  --chart-1: rgb(56 158 242);
+  /* The color for another chart element, such as a bar or line in a chart. */
+  --chart-2: rgb(52 128 102);
+  /* The color for another chart element, such as a bar or line in a chart. */
+  --chart-3: rgb(188 108 48);
+  /* The color for another chart element, such as a bar or line in a chart. */
+  --chart-4: rgb(168 52 92);
+  /* The color for another chart element, such as a bar or line in a chart. */
+  --chart-5: rgb(128 132 138);
+  /* The default border radius for elements such as buttons, tooltip, and other containers. */
+  --radius: 12px;
+  /* Border radius for buttons. */
+  --radius-button: 12px;
+  /* Border radius for cards. */
+  --radius-card: 14px;
+  /* The background color for sidebars, navigation menus, and other persistent elements. */
+  --sidebar: rgb(248 249 252);
+  /* The default color for text or elements that appear on top of sidebars, navigation menus, and other persistent elements. */
+  --sidebar-foreground: rgb(24 24 27);
+  /* The primary color used for buttons, links, and other interactive elements in sidebars and navigation menus. */
+  --sidebar-primary: rgb(36 122 199);
+  /* The default color for text or elements that appear on top of primary colored elements in sidebars and navigation menus. */
+  --sidebar-primary-foreground: rgb(248 251 255);
+  /* The accent color used for highlights, links, and other interactive elements in sidebars and navigation menus. */
+  --sidebar-accent: rgb(36 122 199);
+  /* The default color for text or elements that appear on top of accent colored elements in sidebars and navigation menus. */
+  --sidebar-accent-foreground: rgb(248 251 255);
+  /* The default border color for elements in sidebars and navigation menus. */
+  --sidebar-border: rgb(24 28 36 / 0.1);
+  /* The default color for focus rings, outlines, and other focus indicators in sidebars and navigation menus. */
+  --sidebar-ring: rgb(36 122 199 / 0.45);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-button: var(--radius-button);
+  --radius-card: var(--radius-card);
+  /* Typography utilities — exposes text-h1..h4 and text-label as Tailwind classes
+     mapped to the design-system text scale. */
+  --text-h1: var(--text-h1);
+  --text-h2: var(--text-h2);
+  --text-h3: var(--text-h3);
+  --text-h4: var(--text-h4);
+  --text-label: var(--text-label);
+  --shadow-elevation-xs: var(--elevation-xs);
+  --shadow-elevation-sm: var(--elevation-sm);
+  --shadow-elevation-md: var(--elevation-md);
+  --shadow-elevation-lg: var(--elevation-lg);
+  /* Align default Tailwind shadow-* utilities with design-system elevations */
+  --shadow-lg: var(--elevation-md);
+  --shadow-xl: var(--elevation-lg);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-family-roboto);
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-family: var(--font-family-roboto);
+      font-size: var(--text-h1);
+      font-weight: var(--font-weight-bold);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-family: var(--font-family-roboto);
+      font-size: var(--text-h2);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-family: var(--font-family-roboto);
+      font-size: var(--text-h3);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-family: var(--font-family-roboto);
+      font-size: var(--text-h4);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    p {
+      font-family: var(--font-family-roboto);
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-family: var(--font-family-roboto);
+      font-size: var(--text-label);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    button {
+      font-family: var(--font-family-roboto);
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-family: var(--font-family-roboto);
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* iOS-style minimal scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--shadow-soft) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--shadow-soft);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--icon-muted);
+}
+
+/* Dark mode scrollbar (if needed) */
+.dark *::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dark *::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.dark * {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+/* Checkbox styling */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgb(42 48 58 / 0.14);
+  border-radius: 6px;
+  background-color: var(--input-background);
+  box-shadow: var(--elevation-xs);
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input[type="checkbox"]:hover {
+  border-color: rgb(36 122 199 / 0.35);
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--primary);
+  border-color: rgb(36 122 199 / 0.55);
+  box-shadow: var(--elevation-xs);
+}
+
+input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+input[type="checkbox"]:focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
